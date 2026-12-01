@@ -1,0 +1,58 @@
+@baseUrl = http://localhost:5080
+
+### 1. Отримати всі книги
+GET {{baseUrl}}/api/books
+Accept: application/json
+
+### 2. Фільтр за автором
+GET {{baseUrl}}/api/books?author=Невідомий
+Accept: application/json
+
+### 3. Створити нову книгу (201 Created)
+# @name createBook
+POST {{baseUrl}}/api/books
+Content-Type: application/json
+
+{
+  "isbn": "978-966-01-1234-5",
+  "title": "Кобзар",
+  "author": "Тарас Шевченко",
+  "year": 2020,
+  "copies": 5
+}
+
+### 4. Помилка валідації (400 Bad Request)
+POST {{baseUrl}}/api/books
+Content-Type: application/json
+
+{
+  "isbn": "",
+  "title": "",
+  "author": "Автор",
+  "year": 1200,
+  "copies": -2
+}
+
+### 5. Отримати створену книгу за id (підстав id із відповіді POST)
+@bookId = {{createBook.response.body.$.id}}
+GET {{baseUrl}}/api/books/{{bookId}}
+Accept: application/json
+
+### 6. Оновити книгу (200 OK)
+PUT {{baseUrl}}/api/books/{{bookId}}
+Content-Type: application/json
+
+{
+  "isbn": "978-966-01-1234-5",
+  "title": "Кобзар (Повне видання)",
+  "author": "Тарас Шевченко",
+  "year": 2023,
+  "copies": 10
+}
+
+### 7. Видалити книгу (204 No Content)
+DELETE {{baseUrl}}/api/books/{{bookId}}
+
+### 8. Перевірка після видалення (404 Not Found)
+GET {{baseUrl}}/api/books/{{bookId}}
+Accept: application/json

@@ -36,4 +36,10 @@ public class CachingBookStore : IBookStore
         _inner.Update(book);
         _cache[book.Id] = book;
     }
+    public bool Remove(string id)
+    {
+        _cache.Remove(id);
+        return _inner.Remove(id);
+    }
 }
+

@@ -9,4 +9,5 @@ public interface IBookStore
     BookCopy? GetById(string id);
     IEnumerable<BookCopy> GetAll();
     void Update(BookCopy book);
+    bool Remove(string id);
 }

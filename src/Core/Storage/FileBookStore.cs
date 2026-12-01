@@ -68,4 +68,11 @@ public sealed class FileBookStore : IBookStore
     public BookCopy? GetById(string id) { EnsureLoaded(); return _cache.TryGetValue(id, out var b) ? b : null; }
     public IEnumerable<BookCopy> GetAll() { EnsureLoaded(); return _cache.Values.ToList(); }
     public void Update(BookCopy book) { EnsureLoaded(); _cache[book.Id] = book; Flush(); }
+    public bool Remove(string id)
+    {
+        EnsureLoaded();
+        var removed = _cache.Remove(id);
+        if (removed) Flush();
+        return removed;
+    }
 }
